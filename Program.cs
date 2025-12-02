@@ -1,13 +1,17 @@
 using AcademiaAPI.Data;
 using Microsoft.EntityFrameworkCore;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
+var connectionString = builder.Configuration.GetConnectionString("academia");
+
+builder.Services.AddDbContext<AcademiaContext>(static options =>
+    options.UseSqlite("Data Source=academia.db"));
+
 // Adiciona política CORS
-builder.Services.AddCors(options =>
+builder.Services.AddCors(static options =>
 {
-    options.AddPolicy("PermitirTudo", policy =>
+    options.AddPolicy("PermitirTudo", static policy =>
     {
         policy.AllowAnyOrigin()    // Permite qualquer origem (ideal para testes)
               .AllowAnyMethod()    // Permite qualquer método HTTP (GET, POST, PUT, DELETE)

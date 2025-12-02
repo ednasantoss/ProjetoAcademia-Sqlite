@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using AcademiaAPI.Models;
 
@@ -16,15 +15,15 @@ namespace AcademiaAPI.Data
         {
             // Aluno -> Plano (FK)
             modelBuilder.Entity<Aluno>()
-                .HasOne(a => a.Plano)
+                .HasOne(static a => a.Plano)
                 .WithMany() // ou .WithMany(p => p.Alunos) se existir coleção
-                .HasForeignKey(a => a.PlanoId);
+                .HasForeignKey(static a => a.PlanoId);
 
             // Checkin -> Aluno (FK)
             modelBuilder.Entity<Checkin>()
-                .HasOne(c => c.Aluno)
+                .HasOne(static c => c.Aluno)
                 .WithMany() // ou .WithMany(a => a.Checkins) se quiser a coleção no Aluno
-                .HasForeignKey(c => c.AlunoId)
+                .HasForeignKey(static c => c.AlunoId)
                 .OnDelete(DeleteBehavior.Restrict); // evita cascade indesejada
         }
     }

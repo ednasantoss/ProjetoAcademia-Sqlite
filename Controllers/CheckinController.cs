@@ -45,9 +45,9 @@ namespace AcademiaAPI.Controllers
         public async Task<IActionResult> GetAll()
         {
             var checkins = await _context.Checkins
-                .Include(c => c.Aluno) // Inclui dados do aluno
-                .ThenInclude(a => a.Plano) // Inclui dados do plano do aluno
-                .Select(c => new
+                .Include(static c => c.Aluno) // Inclui dados do aluno
+                .ThenInclude(static a => a.Plano) // Inclui dados do plano do aluno
+                .Select(static c => new
                 {
                     c.Id,
                     c.AlunoId,

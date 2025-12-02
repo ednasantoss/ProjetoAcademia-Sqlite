@@ -22,7 +22,7 @@ namespace AcademiaAPI.Controllers
         public async Task<IActionResult> GetAll()
         {
             var planos = await _context.Planos
-                .Select(p => new
+                .Select(static p => new
                 {
                     p.Id,
                     p.Nome,

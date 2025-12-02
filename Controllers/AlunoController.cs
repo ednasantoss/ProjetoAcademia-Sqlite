@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using AcademiaAPI.Models;
 using AcademiaAPI.Data;
@@ -22,7 +21,7 @@ namespace AcademiaAPI.Controllers
         public async Task<IActionResult> GetAll()
         {
             var alunos = await _context.Alunos
-                .Include(a => a.Plano) // Carrega o plano vinculado
+                .Include(static a => a.Plano) // Carrega o plano vinculado
                 .ToListAsync();
 
             return Ok(alunos);
